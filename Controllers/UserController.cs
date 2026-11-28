@@ -9,11 +9,11 @@ namespace Controllers
     public class UserController : ControllerBase
     {
 
-        [HttpGet("safe/zone")]
-        public IActionResult GetSafeLocation()
+        [HttpGet("safe/zone/{latitude}/{longitude}")]
+        public async Task<IActionResult> GetSafeLocation(double latitude, double longitude)
         {
 
-            List<Zone> zone = SafeZoneService.getZone();
+            List<Zone> zone = await ZoneService.getZone(latitude, longitude);
 
             if(zone == null)
             {
