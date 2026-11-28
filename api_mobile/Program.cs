@@ -18,6 +18,21 @@ namespace api_mobile
                 app.MapOpenApi();
             }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             app.UseHttpsRedirection();
 
             app.UseAuthorization();

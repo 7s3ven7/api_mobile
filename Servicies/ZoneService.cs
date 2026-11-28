@@ -5,10 +5,9 @@ namespace Services.Zone
 {
     public class ZoneService
     {
-        public async static Task<List<Entities.Zone>> getZone(double latitude, double longitude)
+        public async static Task<List<Entities.Zone>> getZone(double latitude, double longitude, double radius)
         {
-
-            var coordenations = CoordinateService.GetSquareCorners(latitude, longitude, 10);
+            var coordenations = CoordinateService.GetSquareCorners(latitude, longitude, radius);
 
             var zones = new List<Entities.Zone>();
 
@@ -96,7 +95,6 @@ namespace Services.Zone
 
                         string severity = headline.Split("Severidade Grau: ").LastOrDefault() ?? "";
 
-
                         switch (severity)
                         {
                             case "Minor":
@@ -129,27 +127,27 @@ namespace Services.Zone
                             zone._severy_number = alert_zone._severity_number;
                         }
 
-                        switch (zone._severy_number)
-                        {
-                            case 1:
-                                zone._type_zone = "Risco Baixo";
-                                break;
-                            case 2:
-                                zone._type_zone = "Risco Moderado";
-                                break;
-                            case 3:
-                                zone._type_zone = "Risco Severo";
-                                break;
-                            case 4:
-                                zone._type_zone = "Risco Extremo";
-                                break;
-                            default:
-                                zone._type_zone = "Risco Desconhecido";
-                                break;
-                        }
-
                         zone._alerts.Add(alert_zone);
 
+                    }
+
+                    switch (zone._severy_number)
+                    {
+                        case 1:
+                            zone._type_zone = "Risco Baixo";
+                            break;
+                        case 2:
+                            zone._type_zone = "Risco Moderado";
+                            break;
+                        case 3:
+                            zone._type_zone = "Risco Severo";
+                            break;
+                        case 4:
+                            zone._type_zone = "Risco Extremo";
+                            break;
+                        default:
+                            zone._type_zone = "Risco Desconhecido";
+                            break;
                     }
 
                     if(zone._alerts.Count == 0)
@@ -159,9 +157,7 @@ namespace Services.Zone
 
                     zones.Add(zone);
                 }
-
             }
-            
             return zones;
         }
     }

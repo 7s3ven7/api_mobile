@@ -1,22 +1,24 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Entities;
 using Services.Zone;
 
 namespace Controllers
 {
     [ApiController]
-    [Route("api/me")]
+    [Route("api")]
     public class UserController : ControllerBase
     {
 
-        [HttpGet("safe/zone/{latitude}/{longitude}")]
-        public async Task<IActionResult> GetSafeLocation(double latitude, double longitude)
+        [HttpGet("safe/zone/{latitude}/{longitude}/{radius}")]
+        public async Task<IActionResult> GetSafeLocation(double latitude, double longitude, double radius)
         {
 
-            List<Zone> zone = await ZoneService.getZone(latitude, longitude);
+            var zone = await SafeZoneService.getZone(latitude, longitude, radius);
 
             if(zone == null)
             {
+
+
+
                 return NotFound("Location Safe not found");
             }
 
@@ -24,11 +26,10 @@ namespace Controllers
         }
 
 
-        [HttpGet("danger/zone")]
-        public IActionResult GetDangerLocation()
+        [HttpGet("danger/zone/{latitude}/{longitude}/{radius}")]
+        public async Task<IActionResult> GetDangerLocation(double latitude, double longitude, double radius)
         {
-
-            List<Zone> zone = DangerZoneService.getZone();
+            var zone = await DangerZoneService.getZone(latitude, longitude, radius);
 
             if (zone == null)
             {
@@ -36,12 +37,6 @@ namespace Controllers
             }
 
             return Ok(zone);
-        }
-
-        [HttpPost]
-        public IActionResult UpdateUserLocation()
-        {
-            return Ok("User location updated successfully");
         }
 
     }
